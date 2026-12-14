@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:;">
+<title>Presence Stüdyo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-type="playing">
+
+<svg hidden>
+  <symbol id="i-playing" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7.200 6h9.600c2.500 0 4 1.900 4.500 4.400l.9 5c.4 2-.8 3.600-2.500 3.600-1.200 0-2-.6-2.700-1.500l-1.400-1.700H8.400L7 17.500C6.300 18.400 5.500 19 4.300 19c-1.700 0-2.900-1.600-2.500-3.600l.9-5C3.200 7.900 4.700 6 7.200 6Zm.3 3v1.500H6V12h1.500v1.500H9V12h1.500v-1.500H9V9H7.500Zm8.200.2a1.100 1.100 0 1 0 0 2.200 1.100 1.100 0 0 0 0-2.200Zm2.100 2.300a1.100 1.100 0 1 0 0 2.200 1.100 1.100 0 0 0 0-2.200Z"/></symbol>
+  <symbol id="i-listening" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a9 9 0 0 0-9 9v6.500A2.500 2.500 0 0 0 5.500 21H8v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h2.500a2.500 2.500 0 0 0 2.500-2.500V12a9 9 0 0 0-9-9Z"/></symbol>
+  <symbol id="i-watching" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5v2h2v1H7v-1h2v-2H4a2 2 0 0 1-2-2V6c0-1.100.9-2 2-2Zm6 3.500v7l6-3.500-6-3.500Z"/></symbol>
+  <symbol id="i-competing" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7 3h10v2h4v3a4.500 4.500 0 0 1-4.300 4.500A5 5 0 0 1 13 15.900V18h4v3H7v-3h4v-2.100a5 5 0 0 1-3.700-3.400A4.500 4.500 0 0 1 3 8V5h4V3Zm0 4H5v1c0 1.100.8 2.100 2 2.400V7Zm12 0h-2v3.400c1.200-.3 2-1.300 2-2.400V7Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round" d="M5.500 5.500h7v7h-7zM3.500 10.500v-7h7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round" d="M3 4.500h10M6.500 4.500V3h3v1.500M4.500 4.500l.6 8.500h5.800l.6-8.500"/></symbol>
+</svg>
+
+<aside class="rail">
+  <div class="drag brand">Presence Stüdyo</div>
+  <div class="rail-head"><h2>Kartlar</h2><button class="icon" id="add" title="Yeni kart" aria-label="Yeni kart"><svg><use href="#i-plus"/></svg></button></div>
+  <ul id="profiles"></ul>
+  <div class="options">
+    <label class="check"><input type="checkbox" data-option="background"><span>Pencereyi kapatınca kart açık kalsın</span></label>
+    <label class="check"><input type="checkbox" data-option="autoApply"><span>Uygulama açılınca seçili kartı göster</span></label>
+    <label class="check" id="login-option"><input type="checkbox" data-option="launchAtLogin"><span>Windows ile başlasın</span></label>
+  </div>
+</aside>
+
+<main>
+  <header class="drag head">
+    <input id="title" class="title" maxlength="40" aria-label="Kart adı" spellcheck="false">
+    <button class="icon" id="copy" title="Kartı çoğalt" aria-label="Kartı çoğalt"><svg><use href="#i-copy"/></svg></button>
+    <button class="icon" id="remove" title="Kartı sil" aria-label="Kartı sil"><svg><use href="#i-trash"/></svg></button>
+  </header>
+
+  <form id="form" autocomplete="off" novalidate>
+    <fieldset class="types" role="radiogroup" aria-label="Tür">
+      <label><input type="radio" name="type" value="playing"><svg><use href="#i-playing"/></svg><span>Oynuyor</span></label>
+      <label><input type="radio" name="type" value="listening"><svg><use href="#i-listening"/></svg><span>Dinliyor</span></label>
+      <label><input type="radio" name="type" value="watching"><svg><use href="#i-watching"/></svg><span>İzliyor</span></label>
+      <label><input type="radio" name="type" value="competing"><svg><use href="#i-competing"/></svg><span>Yarışıyor</span></label>
+    </fieldset>
+
+    <section>
+      <h3>Uygulama</h3>
+      <div class="grid id-row">
+        <div class="field" data-field="clientId"><label for="clientId">Uygulama ID</label>
+          <div class="with-button"><input id="clientId" name="clientId" inputmode="numeric" maxlength="20" placeholder="17-20 haneli sayı"><button type="button" id="portal">Discord'dan al</button></div></div>
+        <div class="field" data-field="name"><label for="name">Görünen ad</label><input id="name" name="name" maxlength="128" placeholder="Boşsa uygulamanın adı"></div>
+      </div>
+      <p class="note" id="app-note"></p>
+    </section>
+
+    <section>
+      <h3>Yazılar</h3>
+      <div class="grid">
+        <div class="field" data-field="details"><label for="details">1. satır</label><input id="details" name="details" maxlength="128"></div>
+        <div class="field" data-field="detailsUrl"><label for="detailsUrl">1. satırın bağlantısı</label><input id="detailsUrl" name="detailsUrl" placeholder="https://"></div>
+        <div class="field" data-field="state"><label for="state">2. satır</label><input id="state" name="state" maxlength="128"></div>
+        <div class="field" data-field="stateUrl"><label for="stateUrl">2. satırın bağlantısı</label><input id="stateUrl" name="stateUrl" placeholder="https://"></div>
+      </div>
+      <div class="field"><span class="label">Üye listesinde görünen yazı</span>
+        <div class="seg"><label><input type="radio" name="statusField" value="name"><span>Ad</span></label><label><input type="radio" name="statusField" value="details"><span>1. satır</span></label><label><input type="radio" name="statusField" value="state"><span>2. satır</span></label></div></div>
+    </section>
+
+    <section>
+      <h3>Resimler</h3>
+      <div class="grid">
+        <div class="stack">
+          <div class="field" data-field="largeImage"><label for="largeImage">Büyük resim</label><input id="largeImage" name="largeImage" placeholder="https:// ya da görsel adı"><div class="assets" data-target="largeImage"></div></div>
+          <div class="field" data-field="largeText"><label for="largeText">Üzerine gelince çıkan yazı</label><input id="largeText" name="largeText" maxlength="128"></div>
+          <div class="field" data-field="largeUrl"><label for="largeUrl">Tıklayınca açılan adres</label><input id="largeUrl" name="largeUrl" placeholder="https://"></div>
+        </div>
+        <div class="stack">
+          <div class="field" data-field="smallImage"><label for="smallImage">Küçük resim</label><input id="smallImage" name="smallImage" placeholder="https:// ya da görsel adı"><div class="assets" data-target="smallImage"></div></div>
+          <div class="field" data-field="smallText"><label for="smallText">Üzerine gelince çıkan yazı</label><input id="smallText" name="smallText" maxlength="128"></div>
+          <div class="field" data-field="smallUrl"><label for="smallUrl">Tıklayınca açılan adres</label><input id="smallUrl" name="smallUrl" placeholder="https://"></div>
+        </div>
+      </div>
+      <p class="note">Bir resmin internet adresini yaz ya da Discord sayfasında uygulamana yüklediğin görselin adını kullan. İnternet adresiyle GIF de olur.</p>
+    </section>
+
+    <section>
+      <h3>Süre</h3>
+      <div class="seg wide">
+        <label><input type="radio" name="timeMode" value="none"><span>Yok</span></label>
+        <label><input type="radio" name="timeMode" value="elapsed"><span>Şimdiden say</span></label>
+        <label><input type="radio" name="timeMode" value="since"><span>Tarihten say</span></label>
+        <label><input type="radio" name="timeMode" value="countdown"><span>Geri say</span></label>
+        <label><input type="radio" name="timeMode" value="bar"><span>Süre çubuğu</span></label>
+      </div>
+      <div class="grid" data-time="since"><div class="field" data-field="since"><label for="since">Başlangıç</label><input id="since" name="since" type="datetime-local"></div></div>
+      <div class="grid" data-time="countdown"><div class="field" data-field="countdown"><label for="countdown">Kalan süre</label><input id="countdown" name="countdown" placeholder="10:00"></div></div>
+      <div data-time="bar">
+        <div class="grid">
+          <div class="field" data-field="barPosition"><label for="barPosition">Şu anki konum</label><input id="barPosition" name="barPosition" placeholder="0:00"></div>
+          <div class="field" data-field="barLength"><label for="barLength">Toplam süre</label><input id="barLength" name="barLength" placeholder="3:30"></div>
+        </div>
+        <label class="check"><input type="checkbox" name="barLoop"><span>Bitince başa sar</span></label>
+        <p class="note" id="bar-note">Çubuk yalnızca Dinliyor ve İzliyor türlerinde çıkar. Diğerlerinde kalan süre görünür.</p>
+      </div>
+    </section>
+
+    <section>
+      <h3>Parti</h3>
+      <label class="check"><input type="checkbox" name="partyOn"><span>Kişi sayısını göster</span></label>
+      <div class="grid" id="party">
+        <div class="field" data-field="partyCurrent"><label for="partyCurrent">Kişi</label><input id="partyCurrent" name="partyCurrent" type="number" min="1"></div>
+        <div class="field" data-field="partyMax"><label for="partyMax">Kapasite</label><input id="partyMax" name="partyMax" type="number" min="1"></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Butonlar</h3>
+      <div class="grid">
+        <div class="field" data-field="button1Label"><label for="button1Label">1. buton</label><input id="button1Label" name="button1Label" maxlength="32"></div>
+        <div class="field" data-field="button1Url"><label for="button1Url">Adresi</label><input id="button1Url" name="button1Url" placeholder="https://"></div>
+        <div class="field" data-field="button2Label"><label for="button2Label">2. buton</label><input id="button2Label" name="button2Label" maxlength="32"></div>
+        <div class="field" data-field="button2Url"><label for="button2Url">Adresi</label><input id="button2Url" name="button2Url" placeholder="https://"></div>
+      </div>
+      <p class="note">Discord kendi butonlarını sana göstermez, başkaları görür.</p>
+    </section>
+
+    <details id="advanced">
+      <summary>Gelişmiş: katılma istekleri</summary>
+      <p class="note">Katılma kodu, üyelerin kartından katılma isteği göndermesini sağlar. Davetin gerçekten bir oyunu açması için oyunun da bunu desteklemesi gerekir. Butonlarla birlikte kullanılamaz.</p>
+      <div class="grid">
+        <div class="field" data-field="joinSecret"><label for="joinSecret">Katılma kodu</label><input id="joinSecret" name="joinSecret" maxlength="128"></div>
+        <div class="field" data-field="partyId"><label for="partyId">Parti ID</label><input id="partyId" name="partyId" maxlength="128" placeholder="Boşsa otomatik"></div>
+        <div class="field" data-field="spectateSecret"><label for="spectateSecret">İzleme kodu</label><input id="spectateSecret" name="spectateSecret" maxlength="128"></div>
+        <div class="field" data-field="matchSecret"><label for="matchSecret">Maç kodu</label><input id="matchSecret" name="matchSecret" maxlength="128"></div>
+      </div>
+      <label class="check"><input type="checkbox" name="instance"><span>Tek seferlik maç olarak işaretle</span></label>
+    </details>
+  </form>
+</main>
+
+<section class="stage" aria-label="Önizleme">
+  <div class="drag stage-top"></div>
+  <div class="conn" role="status"><i id="dot"></i><span id="conn-text"></span><select id="user-select" aria-label="Discord hesabı" hidden></select></div>
+
+  <div class="stage-mid">
+    <div class="card" id="card">
+      <div class="who"><span class="avatar"><img id="avatar" alt=""><i></i></span><div><b id="display"></b><small id="username"></small></div></div>
+      <div class="activity">
+        <div class="act-head" id="p-head"></div>
+        <div class="act-body">
+          <div class="art" data-focus="largeImage"><img id="p-large" alt="" hidden><svg id="p-fallback"><use href="#i-playing"/></svg><img id="p-small" alt="" data-focus="smallImage" hidden></div>
+          <div class="act-text">
+            <div class="l name" id="p-name" data-focus="name"></div>
+            <div class="l" id="p-details" data-focus="details"></div>
+            <div class="l" id="p-state" data-focus="state"></div>
+            <div class="l time" id="p-time"></div>
+          </div>
+        </div>
+        <div class="bar" id="p-bar"><span id="p-pos"></span><div><i id="p-fill"></i></div><span id="p-len"></span></div>
+        <div id="p-buttons"></div>
+      </div>
+    </div>
+    <div class="member"><span class="avatar s"><img id="avatar2" alt=""><i></i></span><div><b id="display2"></b><small id="p-status"></small></div></div>
+    <div id="requests"></div>
+  </div>
+
+  <div class="stage-end">
+    <div id="verb" class="verb" aria-hidden="true"></div>
+    <p id="message" role="alert"></p>
+    <div class="actions"><button id="apply" class="primary">Profilimde göster</button><button id="clear" class="ghost" hidden>Kaldır</button></div>
+    <button id="restart" class="link" hidden>Süreyi baştan başlat</button>
+  </div>
+</section>
+
+<script src="../src/activity.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

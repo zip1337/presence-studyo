@@ -1,0 +1,20 @@
+{
+  "name": "presence-studyo",
+  "productName": "Presence Studyo",
+  "version": "1.0.0",
+  "description": "Discord profilindeki oynuyor / dinliyor / izliyor / yarışıyor kartını ayarlayan masaüstü uygulaması",
+  "main": "src/main.js",
+  "author": "zip1337",
+  "license": "MIT",
+  "repository": "github:zip1337/presence-studyo",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "paketle": "electron-packager . \"Presence Studyo\" --platform=win32 --arch=x64 --out=cikti --overwrite --asar --icon=ui/icon.ico --ignore=^/test --ignore=^/cikti"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.7.0"
+  }
+}
