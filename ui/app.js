@@ -382,6 +382,12 @@ window.addEventListener('focus', async () => {
   if (infoId === id && r && !r.offline) { info = r; render(); }
 });
 
+window.addEventListener('keydown', (e) => {
+  if (!e.ctrlKey || e.key !== 'Enter' || e.repeat) return;
+  e.preventDefault();
+  if (!$('#apply').disabled) submit(false);
+});
+
 setInterval(() => { if (store && !document.hidden) renderTime(); }, 1000);
 
 (async () => {
