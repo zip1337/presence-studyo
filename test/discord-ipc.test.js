@@ -1,7 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const net = require('node:net');
+const os = require('node:os');
 const { once } = require('node:events');
-const { DiscordConnection, connectAll, isDiscordRunning } = require('../src/discord-ipc');
+const { DiscordConnection, FrameReader, OP, connectAll, encode, isDiscordRunning } = require('../src/discord-ipc');
 const { startFakeDiscord } = require('./fake-discord');
 const ID = '123456789012345678';
 
@@ -45,4 +47,26 @@ test('iki ayrı hesabı listeler, aynısını tekrarlamaz, kapalıyı atlar', as
   assert.equal(await isDiscordRunning([ds[0].address]), true);
   assert.equal(await isDiscordRunning([ds[0].address + '-yok']), false);
   connections.forEach((c) => c.close()); await Promise.all(ds.map((d) => d.stop()));
+});
+
+test('Discord PING gönderince aynı içerikle PONG döner', async () => {
+  const address = process.platform === 'win32' ? `\\\\.\\pipe\\presence-ping-${process.pid}` : `${os.tmpdir()}/presence-ping-${process.pid}`;
+  let connection;
+  const pong = new Promise((resolve) => {
+    const server = net.createServer((socket) => {
+      const reader = new FrameReader();
+      socket.on('error', () => {});
+      socket.on('data', (chunk) => {
+        for (const { op, data } of reader.push(chunk)) {
+          if (op === OP.HANDSHAKE) {
+            socket.write(encode(OP.FRAME, { cmd: 'DISPATCH', evt: 'READY', data: { user: { id: '1' } } }));
+            socket.write(encode(OP.PING, { n: 7 }));
+          } else if (op === OP.PONG) { server.close(); resolve(data); }
+        }
+      });
+    });
+    server.listen(address, async () => { connection = DiscordConnection.open(address, ID); });
+  });
+  assert.deepEqual(await pong, { n: 7 });
+  (await connection).close();
 });
