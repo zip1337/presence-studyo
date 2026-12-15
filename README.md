@@ -42,6 +42,10 @@ Birden fazla kart kaydedebilir, birden fazla Discord hesabı açıksa hangisinde
 - Kendi butonlarını sen göremezsin, başkaları görür.
 - "Yayında" türü ve özel durum yazısı bu yolla ayarlanamıyor. Discord izin vermiyor.
 
+## Ayarlar nerede
+
+Kartların yalnızca kendi bilgisayarında, `%APPDATA%\Presence Studyo\ayarlar.json` dosyasında durur. Yedeklemek için bu dosyayı kopyalaman yeterli.
+
 ## Kaynaktan çalıştırmak
 
 Node.js 22.12 ya da üstü gerekir.
