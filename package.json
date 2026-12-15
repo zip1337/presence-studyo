@@ -14,7 +14,7 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test test/*.test.js",
-    "paketle": "electron-packager . \"Presence Studyo\" --platform=win32 --arch=x64 --out=cikti --overwrite --asar --icon=ui/icon.ico --ignore=^/test --ignore=^/cikti"
+    "paketle": "electron-packager . \"Presence Studyo\" --platform=win32 --arch=x64 --out=cikti --overwrite --asar --icon=ui/icon.ico --ignore=^/test --ignore=^/cikti --ignore=^/docs --ignore=^/.github"
   },
   "devDependencies": {
     "@electron/packager": "20.3.1",
