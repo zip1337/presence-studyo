@@ -7,6 +7,7 @@
   "author": "zip1337",
   "license": "MIT",
   "repository": "github:zip1337/presence-studyo",
+  "bugs": "https://github.com/zip1337/presence-studyo/issues",
   "private": true,
   "engines": {
     "node": ">=22.12"
