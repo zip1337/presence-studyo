@@ -8,6 +8,8 @@
   "license": "MIT",
   "repository": "github:zip1337/presence-studyo",
   "bugs": "https://github.com/zip1337/presence-studyo/issues",
+  "homepage": "https://github.com/zip1337/presence-studyo#readme",
+  "keywords": ["discord", "rich-presence", "discord-rpc", "electron"],
   "private": true,
   "engines": {
     "node": ">=22.12"
